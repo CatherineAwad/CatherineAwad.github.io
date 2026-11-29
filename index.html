@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="skin">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,6 +9,127 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Bricolage";src:url(assets/fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:"Archivo";src:url(assets/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--nx-display:"Bricolage",system-ui,sans-serif;--nx-body:"Archivo",system-ui,sans-serif;
+  --nx-bg:#070E1A;--nx-hero:#061A40;--nx-blue:#3B9BF0;--nx-blue-strong:#0B6FD4;--nx-teal:#2BB3A1;--nx-gold:#F2C14E;
+  --nx-card:#0F1D35;--nx-muted:#A3B3CC;--nx-line:rgba(160,195,240,.13);--nx-ease:cubic-bezier(.32,.72,0,1);
+  --nx-shadow:0 40px 80px -30px rgba(0,0,0,.6),0 12px 24px -12px rgba(0,0,0,.4)}
+
+/* ---------- page skin (NextRx language over the original body) ---------- */
+html.skin{--bg:#070E1A;--bg-raised:#0F1D35;--ink:#EAF1FB;--ink-soft:#A3B3CC;--line:rgba(160,195,240,.13);
+  --accent:#3B9BF0;--accent-ink:#03122B;--tag-bg:#13233F;--radius:1.4rem}
+html.skin body{font-family:var(--nx-body);overflow-x:clip}
+html.skin h1,html.skin h2,html.skin h3,html.skin .brand,html.skin .tile-text .tile-name,html.skin .big-link{font-family:var(--nx-display);letter-spacing:-.02em}
+html.skin main section > .wrap > h2,html.skin #experience > h2,html.skin #skills > h2,html.skin #beyond > h2,html.skin footer h2{font-weight:800;font-size:clamp(2.1rem,4.2vw,3.4rem);line-height:.95;letter-spacing:-.04em}
+html.skin h3{font-weight:700}
+html.skin .site-header{position:fixed;left:0;right:0;top:.9rem;background:none;border:0;backdrop-filter:none;pointer-events:none}
+html.skin .site-header nav{pointer-events:auto;width:max-content;max-width:calc(100% - 2rem);gap:1.6rem;height:auto;padding:.4rem .45rem .4rem 1.1rem;border-radius:999px;
+  background:rgba(10,22,44,.82);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);
+  box-shadow:0 10px 30px -12px rgba(0,0,0,.6),inset 0 0 0 1px rgba(140,180,240,.14)}
+html.skin .brand{font-weight:800}
+html.skin main{padding-top:0}
+html.skin main section{padding-top:5.5rem;padding-bottom:3rem}
+html.skin #research{background:#0A1426}
+html.skin #hackathons{background:#071A3D}
+html.skin footer{background:#0A2A5E}
+[id]{scroll-margin-top:5.5rem}
+@media (max-width:760px){html.skin .site-header nav{gap:.8rem}}
+
+/* ---------- hero bento ---------- */
+.nx-hero img{height:auto}
+.nx-hero{position:relative;isolation:isolate;overflow:clip;background:var(--nx-hero);color:#fff;padding:6.2rem 0 3rem!important;font-family:var(--nx-body)}
+.nx-hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(55rem 40rem at 85% 20%,rgba(11,111,212,.38),transparent 62%),
+  radial-gradient(40rem 30rem at 0% 100%,rgba(27,127,115,.2),transparent 70%)}
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:1rem}
+.b-tile{position:relative;border-radius:2rem;padding:.5rem;background:rgba(120,170,240,.07);box-shadow:inset 0 0 0 1px var(--nx-line);color:#fff;text-decoration:none;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+a.b-tile{transition:transform .4s var(--nx-ease),background-color .3s}
+a.b-tile:hover{text-decoration:none;transform:translateY(-3px);background:rgba(120,170,240,.11)}
+a.b-tile:focus-visible{outline:2px solid var(--nx-blue);outline-offset:3px}
+.b-main{grid-column:1 / span 6;grid-row:1 / span 2;padding:2.4rem 2.4rem 2.2rem;justify-content:center;
+  background:linear-gradient(160deg,#0C2E63 0%,#0A1E42 70%);box-shadow:inset 0 0 0 1px rgba(140,180,240,.18)}
+.nx-eyebrow{display:inline-flex;align-self:flex-start;align-items:center;gap:.5rem;font-size:.8rem;font-weight:600;padding:.38rem .85rem;border-radius:999px;background:rgba(255,255,255,.1);color:#DCE9FA;margin-bottom:1.2rem}
+.nx-eyebrow .dot{width:.5rem;height:.5rem;border-radius:50%;background:var(--nx-teal)}
+.nx-name{font-family:var(--nx-display);font-weight:800;font-size:clamp(2.6rem,4.6vw,4.3rem);line-height:.92;letter-spacing:-.045em;color:#fff;margin:0}
+.b-role{font-family:var(--nx-display);font-weight:650;font-size:clamp(1.1rem,1.45vw,1.32rem);line-height:1.3;letter-spacing:-.015em;color:#BFE1FF;margin-top:1rem;max-width:34rem}
+.b-lede{font-size:1.04rem;line-height:1.6;color:#C9D6E8;margin-top:.9rem;max-width:33rem}
+.b-actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.6rem}
+.pill{display:inline-flex;align-items:center;gap:.45rem;padding:.62rem 1.05rem;border-radius:999px;font-weight:600;font-size:.93rem;color:#fff;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);text-decoration:none;transition:background-color .25s}
+.pill:hover{text-decoration:none;background:rgba(255,255,255,.16)}
+.pill svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pill-solid{background:var(--nx-blue);color:#03122B;box-shadow:none}
+.pill-solid:hover{background:#62B0F4}
+
+.b-kicker{display:inline-flex;align-items:center;gap:.4rem;font-size:.78rem;font-weight:600;letter-spacing:.02em;color:var(--nx-muted)}
+.b-kicker svg{width:15px;height:15px;fill:currentColor}
+.b-kicker.gold{color:var(--nx-gold)}
+.b-kicker.teal{color:#6FD8C8}
+.b-title{display:block;font-family:var(--nx-display);font-weight:800;font-size:1.55rem;letter-spacing:-.03em;line-height:1;margin:.45rem 0 .45rem;color:#fff}
+.b-note{display:block;color:#C3D0E3;font-size:.92rem;line-height:1.45}
+
+.b-award{grid-column:7 / span 6;flex-direction:row;gap:.2rem}
+.b-photo{flex:0 0 44%;display:block}
+.b-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 60%;border-radius:1.55rem;display:block}
+.b-award-body{flex:1;display:flex;flex-direction:column;padding:1rem 1rem .9rem 1.1rem;min-width:0}
+
+.win-title{display:block;font-family:var(--nx-display);font-weight:800;font-size:clamp(2rem,3vw,2.75rem);line-height:.98;letter-spacing:-.04em;color:#fff;margin:.9rem 0 .5rem}
+.win-event{display:block;font-weight:600;font-size:.95rem;color:#F6D98A}
+.win-what{display:block;font-size:1rem;line-height:1.55;color:#D3DFEE;margin-top:1.1rem;padding-top:1.1rem;border-top:1px solid var(--nx-line)}
+.win-more{display:block;margin-top:auto;padding-top:1rem;font-weight:600;font-size:.92rem;color:var(--nx-blue)}
+a.b-tile:hover .win-more{color:#8CC6FA}
+.b-award-body{justify-content:center}
+.b-rx{grid-column:7 / span 3;padding:1.3rem 1.3rem 0;background:linear-gradient(180deg,rgba(120,170,240,.07),rgba(11,111,212,.22))}
+.b-rx .b-txt{display:block}
+.b-phone{display:flex;justify-content:center;margin-top:auto;padding-top:.9rem;height:150px;overflow:hidden}
+.b-phone img{width:150px;height:auto;align-self:flex-start;border:6px solid #0A0F1A;border-bottom:0;border-radius:1.4rem 1.4rem 0 0;box-shadow:var(--nx-shadow)}
+.b-research{grid-column:10 / span 3;padding:1.3rem}
+.metrics{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:auto;padding-top:.9rem}
+.metrics span{font-size:.74rem;font-weight:600;padding:.28rem .6rem;border-radius:999px;background:rgba(43,179,161,.14);color:#9BE6DA;box-shadow:inset 0 0 0 1px rgba(43,179,161,.3)}
+
+/* ---------- section heads ---------- */
+.sec-eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--nx-blue);margin-bottom:.7rem}
+html.skin main section > .wrap > h2{margin-bottom:.8rem}
+.sec-intro{color:var(--ink-soft);max-width:40rem;margin:0 0 1.4rem;font-size:1.02rem}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  .b-main{grid-column:1 / -1;grid-row:auto}
+  .b-award{grid-column:1 / -1}
+  .b-rx{grid-column:1 / span 6}
+  .b-research{grid-column:7 / span 6}
+}
+@media (max-width:700px){
+  .nx-hero{padding:5.2rem 0 2rem!important}
+  .bento{gap:.8rem}
+  .b-main{padding:1.7rem 1.3rem 1.5rem;border-radius:1.6rem}
+  .b-tile{border-radius:1.6rem}
+  .b-award{flex-direction:column}
+  .b-photo{flex:none}
+  .b-photo img{aspect-ratio:16/9;height:auto;border-radius:1.2rem}
+  .b-award-body{padding:.9rem .8rem .7rem}
+  .b-rx,.b-research{grid-column:1 / -1}
+  .b-rx{flex-direction:row;align-items:stretch;padding:1.2rem 1rem 0 1.2rem;gap:.6rem}
+  .b-rx .b-txt{flex:1;align-self:center;padding-bottom:1.2rem}
+  .b-phone{margin:0;height:150px;padding-top:0;flex:0 0 120px}
+  .b-phone img{width:120px}
+  html.skin main section{padding-top:4.2rem}
+}
+@media (prefers-reduced-motion:reduce){a.b-tile,.pill{transition:none}a.b-tile:hover{transform:none}}
+
+.b-photo{flex-basis:42%}
+
+
+/* portrait variant */
+.b-id{display:flex;align-items:flex-end;gap:1.1rem;margin-bottom:1.3rem}
+.b-id .nx-eyebrow{align-self:center;margin-bottom:0}
+.b-portrait{flex:none;display:block;width:128px;padding:5px;border-radius:1.7rem;
+  background:linear-gradient(150deg,rgba(59,155,240,.65),rgba(43,179,161,.45));box-shadow:0 18px 36px -16px rgba(0,0,0,.65)}
+.b-portrait img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:1.35rem;box-shadow:0 0 0 3px #0B2756}
+@media (max-width:700px){.b-portrait{width:92px;border-radius:1.35rem;padding:4px}.b-portrait img{border-radius:1.05rem}.b-id{gap:.9rem;margin-bottom:1.1rem}}
+</style>
 </head>
 <body>
 
@@ -35,59 +156,64 @@
 
 <main id="top">
 
-  <!-- ============ HERO ============ -->
-  <section class="hero wrap">
-    <div class="hero-bg" aria-hidden="true"></div>
-    <div class="hero-copy">
-    <p class="kicker">Bay Area, CA</p>
-    <h1 class="hero-statement">I like building things <em>end to end</em>: apps, backends, firmware, and research how to make LLMs work and how to measure if they do.</h1>
-      <div class="hero-pillars">
-        <span class="pillar-chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg> Cross-Platform Mobile</span>
-        <span class="pillar-chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path></svg> Full-Stack &amp; Firmware</span>
-        <span class="pillar-chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg> LLMs &amp; AI Research</span>
-      </div>
-      <p class="hero-award">
-        <strong>Best Solution, Track 2</strong>
-        <span>MantisGrid AI Hackathon 2026</span>
-        <a href="#hackathons">See the project →</a>
-      </p>
-      </div>
+  <!-- ============ HERO: bento ============ -->
+  <section class="nx-hero" aria-label="Introduction">
+    <div class="wrap">
+      <div class="bento">
 
-    <div class="hero-visual" aria-hidden="true">
-      <div class="hv-scene" id="hv-scene">
-        <div class="hv-glow"></div>
-        <div class="hv-panel hv-back">
-          <div class="hv-chart">
-            <svg viewBox="0 0 200 90" preserveAspectRatio="none">
-              <polyline points="0,72 28,58 56,64 84,34 112,44 140,18 168,26 200,8"
-                        fill="none" stroke="currentColor" stroke-width="2.5"
-                        stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
+        <div class="b-tile b-main">
+          <div class="b-id">
+            <span class="b-portrait"><img src="assets/catherine-awad.jpg" alt="Catherine Awad" width="400" height="400"></span>
+            <p class="nx-eyebrow"><span class="dot" aria-hidden="true"></span>Bay Area, CA</p>
           </div>
-          <div class="hv-bars"><i style="--h:38%"></i><i style="--h:62%"></i><i style="--h:46%"></i><i style="--h:80%"></i><i style="--h:56%"></i></div>
+          <h1 class="nx-name">Catherine Awad</h1>
+          <p class="b-role">Software engineer. M.S. student at Santa Clara University, research assistant at the AIM Lab and EPIC Lab.</p>
+          <p class="b-lede">I like building things end to end: apps, backends, firmware, and research how to make LLMs work and how to measure if they do.</p>
+          <div class="b-actions">
+            <a class="pill pill-solid" href="assets/Catherine_Awad_CV.pdf" download="Catherine_Awad_Resume.pdf">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Resume
+            </a>
+            <a class="pill" href="https://github.com/c-awad" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>GitHub
+            </a>
+            <a class="pill" href="https://www.linkedin.com/in/catherine-awad-6b9884119/" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/></svg>LinkedIn
+            </a>
+            <a class="pill" href="mailto:catherinef.awad@gmail.com">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="m4 6 8 7 8-7"/></svg>Email
+            </a>
+          </div>
         </div>
 
-        <div class="hv-panel hv-mid">
-          <div class="hv-row"><span class="hv-dot"></span><i style="--w:72%"></i></div>
-          <div class="hv-row"><span class="hv-dot alt"></span><i style="--w:54%"></i></div>
-          <div class="hv-row"><span class="hv-dot"></span><i style="--w:86%"></i></div>
-          <div class="hv-row"><span class="hv-dot alt"></span><i style="--w:44%"></i></div>
-        </div>
+        <a class="b-tile b-award" href="#htab-mantisgrid">
+          <span class="b-photo"><img src="assets/mantisgrid-award.jpg" alt="Catherine and her teammate on stage accepting the Best Solution, Track 2 award" width="1400" height="1000"></span>
+          <span class="b-award-body">
+            <span class="b-kicker gold"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>Hackathon win</span>
+            <b class="win-title">Best Solution, Track&nbsp;2</b>
+            <span class="win-event">MantisGrid AI Hackathon 2026 · team PrayingMantis</span>
+            <span class="win-what">We were handed a $1.49M GPU cluster bill and showed why researchers wait in line while most GPUs sit idle, and how to cut that wait by 96% with no new hardware.</span>
+            <span class="win-more">See the project and our stage demo <span aria-hidden="true">→</span></span>
+          </span>
+        </a>
 
-        <div class="hv-panel hv-front">
-          <div class="hv-gauge"><span><i style="--w:30px"></i><i style="--w:18px"></i></span></div>
-          <div class="hv-caption"><i style="--w:70%"></i><i style="--w:40%"></i></div>
-        </div>
+        <a class="b-tile b-rx" href="#tab-nextrx">
+          <span class="b-txt">
+            <span class="b-kicker">App · Android and iOS</span>
+            <b class="b-title">NextRx</b>
+            <span class="b-note">Launching on Google Play and the App Store.</span>
+          </span>
+          <span class="b-phone"><img src="assets/nextrx/hero-home.png" alt="NextRx home screen listing today's doses" width="720" height="1564"></span>
+        </a>
 
-        <div class="hv-chip hv-chip-1">Flutter</div>
-        <div class="hv-chip hv-chip-2">LLMs</div>
-        <div class="hv-chip hv-chip-3">PyTorch</div>
-        <div class="hv-chip hv-chip-4">Firebase</div>
-        <div class="hv-chip hv-chip-5">Node.js</div>
-        <div class="hv-chip hv-chip-6">Arduino</div>
-        <div class="hv-chip hv-chip-7">Riverpod</div>
-        <div class="hv-chip hv-chip-8">Docker</div>
-        <div class="hv-chip hv-chip-9">RAG</div>
+        <a class="b-tile b-research" href="#rtab-medicalqa">
+          <span class="b-kicker teal">Research · AIM Lab, ongoing</span>
+          <b class="b-title">MedicalQA</b>
+          <span class="b-note">Caregiver Q&amp;A from dementia-care videos. I check a panel of LLM judges against human raters.</span>
+          <span class="metrics" aria-label="Agreement measures">
+            <span>Fleiss' kappa</span><span>Gwet's AC1</span><span>Krippendorff's alpha</span>
+          </span>
+        </a>
+
       </div>
     </div>
   </section>
@@ -292,10 +418,10 @@
     <article class="project" id="panel-nextrx" role="tabpanel" aria-labelledby="tab-nextrx">
       <div class="project-info">
         <h3>NextRx: Medication Reminder App</h3>
-        <p class="meta">Solo project · On Google Play · iOS in TestFlight</p>
+        <p class="meta">Launching on Google Play and the App Store</p>
         <p class="tags"><span>React Native / Expo</span><span>TypeScript</span><span>Supabase</span></p>
         <p>
-          A medication reminder app I built on my own. It's on Google Play, and iOS is in TestFlight. Reminders use the phone's own alarm system, so they go off on time even when the app is closed, and you can mark a dose as taken right from the notification.
+          A medication reminder app I built on my own. It's in review and launching on Google Play and the App Store. Reminders use the phone's own alarm system, so they go off on time even when the app is closed, and you can mark a dose as taken right from the notification.
         </p>
         <p>
           It keeps track of how many tablets are left in the box, keeps your dose history, and works in English, Spanish and Arabic (fully right to left). Your data stays on your phone. You can scan a pharmacy label with the camera or a photo to fill in the medication, sign in with a magic link if you want, and the notifications are privacy-safe.
@@ -317,7 +443,7 @@
     <article class="project" id="panel-volunteer" role="tabpanel" aria-labelledby="tab-volunteer">
       <div class="project-info">
         <h3>Volunteer Service Management App</h3>
-        <p class="meta">Solo project · Live on Google Play</p>
+        <p class="meta">On Google Play, invite-only for our volunteers</p>
         <p class="tags"><span>Flutter</span><span>Firebase</span><span>Riverpod</span><span>Cloud Functions</span></p>
         <p>
           I built this on my own, from scratch, for the volunteer organization I work with in Egypt. It keeps the records of the visually impaired and elderly people we serve, plus the volunteers, groups and announcements, in Arabic and English.
@@ -506,6 +632,14 @@
           <img src="assets/mantisgrid-award.jpg" alt="Catherine and her teammate on stage accepting the Best Solution, Track 2 check at the MantisGrid AI Hackathon 2026" loading="lazy">
           <figcaption>Accepting the Best Solution, Track 2 award with my teammate, as team PrayingMantis.</figcaption>
         </figure>
+        <figure class="demo demo-embed">
+          <div class="video-frame">
+            <video controls preload="none" playsinline poster="assets/mantisgrid/demo_poster.jpg">
+              <source src="assets/mantisgrid/demo.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption>Our demo on stage: the dashboard walking through the queue and cost findings.</figcaption>
+        </figure>
       </div>
 
       <div class="card" id="hpanel-simon" role="tabpanel" aria-labelledby="htab-simon">
@@ -547,6 +681,15 @@
         <p>
           OpsBot has layers of defense: the team's proxy and outbound traffic guard, plus OpsBot's own permissions per request, which I built. I also built the live results deck and dashboard, and presented our pitch.
         </p>
+        <figure class="demo demo-embed">
+          <div class="video-frame">
+            <video controls preload="none" playsinline poster="assets/tourniquet/demo_poster.jpg">
+              <source src="assets/tourniquet/demo.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption>The demo run: the attack replayed on the vulnerable agent, then blocked by Tourniquet, with every check passing.</figcaption>
+        </figure>
+        <p class="repo-link"><a href="https://github.com/MoAlborati/AIC-X-Crowdstrike-Hackathon-Track-3" rel="noopener" target="_blank">View source on GitHub →</a></p>
       </div>
 
       </div>
@@ -900,6 +1043,7 @@
       panels.forEach(function (panel, i) { 
         panel.classList.toggle('is-shown', i === centerIndex); 
       });
+      stage.dispatchEvent(new CustomEvent('shelffocus', { detail: centerIndex }));
     }
 
     function setFocus(i) {
@@ -986,7 +1130,8 @@
     // Trackpad & Mouse wheel continuous scroll + snap on stop
     var wheelTimer = 0;
     shelf.addEventListener('wheel', function (e) {
-      var delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;   // let vertical scrolling move the page
+      var delta = e.deltaX;
       if (Math.abs(delta) < 3) return;
       e.preventDefault();
 
@@ -1014,6 +1159,48 @@
     }
   })();
 </script>
+<script>
+  // Chip index above each shelf: a click selects that tile; the active chip follows the shelf.
+  (function () {
+    [].slice.call(document.querySelectorAll('.idx')).forEach(function (idx) {
+      var stage = document.getElementById(idx.getAttribute('data-stage'));
+      if (!stage) return;
+      var chips = [].slice.call(idx.querySelectorAll('.idx-chip'));
+      var tiles = [].slice.call(stage.querySelectorAll('.shelf .tile'));
+      function mark(i) {
+        chips.forEach(function (c) {
+          var on = c.getAttribute('data-tab') === (tiles[i] && tiles[i].id);
+          c.classList.toggle('is-on', on);
+          c.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+      }
+      chips.forEach(function (c) {
+        c.addEventListener('click', function () {
+          var t = document.getElementById(c.getAttribute('data-tab'));
+          if (t) t.click();
+        });
+      });
+      stage.addEventListener('shelffocus', function (e) { mark(e.detail); });
+      var sel = tiles.findIndex(function (t) { return t.getAttribute('aria-selected') === 'true'; });
+      mark(sel < 0 ? 0 : sel);
+    });
+
+    // Any in-page link to a shelf tile (#tab-…, #rtab-…, #htab-…) opens that tile and scrolls to its index.
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (!a) return;
+      var t = document.getElementById(a.getAttribute('href').slice(1));
+      if (!t || !t.classList.contains('tile')) return;
+      e.preventDefault();
+      t.click();
+      var section = t.closest('section');
+      var anchor = (section && section.querySelector('.idx')) || t;
+      anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  })();
+
+</script>
 
 </body>
 </html>
+

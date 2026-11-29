@@ -405,7 +405,7 @@ main section { padding: 4.5rem 0 1.5rem; }
 .award-photo { max-width: 640px; margin-top: 1.2rem; }
 .demo-embed { max-width: 760px; margin-top: 1.2rem; }
 .video-frame { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); background: #000; }
-.video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video-frame iframe, .video-frame video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .demo-portrait { max-width: 340px; margin-top: 1.2rem; }
 .card .demo-portrait figcaption { max-width: none; }
 .note { font-size: 0.88rem !important; color: var(--ink-soft); border-left: 2px solid #f2c14e; padding-left: 0.8rem; }
