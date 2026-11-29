@@ -81,6 +81,8 @@ a.b-tile:focus-visible{outline:2px solid var(--nx-blue);outline-offset:3px}
 .win-more{display:block;margin-top:auto;padding-top:1rem;font-weight:600;font-size:.92rem;color:var(--nx-blue)}
 a.b-tile:hover .win-more{color:#8CC6FA}
 .b-award-body{justify-content:center}
+.lab-link{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:rgba(140,190,250,.6)}
+.lab-link:hover{color:var(--nx-blue);text-decoration-color:currentColor}
 .b-rx{grid-column:7 / span 3;padding:1.3rem 1.3rem 0;background:linear-gradient(180deg,rgba(120,170,240,.07),rgba(11,111,212,.22))}
 .b-rx .b-txt{display:block}
 .b-phone{display:flex;justify-content:center;margin-top:auto;padding-top:.9rem;height:150px;overflow:hidden}
@@ -167,7 +169,7 @@ html.skin main section > .wrap > h2{margin-bottom:.8rem}
             <p class="nx-eyebrow"><span class="dot" aria-hidden="true"></span>Bay Area, CA</p>
           </div>
           <h1 class="nx-name">Catherine Awad</h1>
-          <p class="b-role">Software engineer. M.S. student at Santa Clara University, research assistant at the AIM Lab and EPIC Lab.</p>
+          <p class="b-role">Software engineer. M.S. student at Santa Clara University, research assistant at the <a class="lab-link" href="https://oanaignat.github.io/aim/" rel="noopener" target="_blank">AIM Lab</a> and <a class="lab-link" href="https://www.scu.edu/engineering/faculty/shaghaghi-navid/epic-lab/" rel="noopener" target="_blank">EPIC Lab</a>.</p>
           <p class="b-lede">I like building things end to end: apps, backends, firmware, and research how to make LLMs work and how to measure if they do.</p>
           <div class="b-actions">
             <a class="pill pill-solid" href="assets/Catherine_Awad_CV.pdf" download="Catherine_Awad_Resume.pdf">
@@ -252,7 +254,7 @@ html.skin main section > .wrap > h2{margin-bottom:.8rem}
 
       <div class="card" id="rpanel-medicalqa" role="tabpanel" aria-labelledby="rtab-medicalqa">
         <h3>MedicalQA: Caregiver Q&amp;A from Dementia-Care Videos</h3>
-        <p class="meta">AIM Lab, Santa Clara University · ongoing</p>
+        <p class="meta"><a class="lab-link" href="https://oanaignat.github.io/aim/" rel="noopener" target="_blank">AIM Lab</a>, Santa Clara University · ongoing</p>
         <p class="tags"><span>LLMs</span><span>vLLM</span><span>LLM-as-judge</span><span>BERTopic</span><span>Whisper</span><span>Supabase</span></p>
         <p>
           Caregivers of people with dementia don't have time to watch hours of training videos. We're building MedicalQA to turn those videos into questions and answers they can search and ask about. It extends our lab's MentorQA framework.
@@ -267,7 +269,7 @@ html.skin main section > .wrap > h2{margin-bottom:.8rem}
 
       <div class="card" id="rpanel-mcminer" role="tabpanel" aria-labelledby="rtab-mcminer">
         <h3>McMiner-in-the-Loop: Misconception-Aware Code Tutoring</h3>
-        <p class="meta">Graduate research with the AIM Lab, Santa Clara University · Catherine Awad, Ruiwen Guan, Hanieh Hedayati (Advisor: Dr. Oana Ignat)</p>
+        <p class="meta">Graduate research with the <a class="lab-link" href="https://oanaignat.github.io/aim/" rel="noopener" target="_blank">AIM Lab</a>, Santa Clara University · Catherine Awad, Ruiwen Guan, Hanieh Hedayati (Advisor: Dr. Oana Ignat)</p>
         <p class="tags"><span>LLMs</span><span>PyTorch</span><span>LoRA</span><span>DPO</span><span>GRPO</span><span>pass@k</span><span>EvoCodeBench</span><span>DevEval</span></p>
         <p>
           Two existing systems each do half the job. TRAVER is a tutor that talks to students but can't tell what they misunderstand. McMiner finds misconceptions from code but doesn't tutor. We connected them: every round, the student's misconception goes into the tutor's next prompt so the hint can target it. We tested mined, class-level and true (oracle) misconceptions with two tutors on EvoCodeBench and DevEval.
@@ -470,7 +472,7 @@ html.skin main section > .wrap > h2{margin-bottom:.8rem}
     <article class="project" id="panel-incidentaid" role="tabpanel" aria-labelledby="tab-incidentaid">
       <div class="project-info">
         <h3>IncidentAid</h3>
-        <p class="meta">EPIC Lab, Santa Clara University · Emergency response app</p>
+        <p class="meta"><a class="lab-link" href="https://www.scu.edu/engineering/faculty/shaghaghi-navid/epic-lab/" rel="noopener" target="_blank">EPIC Lab</a>, Santa Clara University · Emergency response app</p>
         <p class="tags"><span>Flutter</span><span>Firebase</span><span>Riverpod</span><span>Google Maps</span><span>BLE</span></p>
         <p>
           An app for firefighters to report incidents and coordinate the response, built at Santa Clara University's EPIC Lab. I'm the primary lead developer on it.
@@ -497,7 +499,7 @@ html.skin main section > .wrap > h2{margin-bottom:.8rem}
     <article class="project" id="panel-ha" role="tabpanel" aria-labelledby="tab-ha">
       <div class="project-info">
         <h3>Hydration Automation</h3>
-        <p class="meta">EPIC Lab, Santa Clara University · Farm IoT platform</p>
+        <p class="meta"><a class="lab-link" href="https://www.scu.edu/engineering/faculty/shaghaghi-navid/epic-lab/" rel="noopener" target="_blank">EPIC Lab</a>, Santa Clara University · Farm IoT platform</p>
         <p class="tags"><span>Flutter</span><span>Node.js/Express</span><span>Arduino&nbsp;C++</span><span>LoRa</span><span>NFC</span><span>Google Maps</span><span>PostHog</span></p>
         <p>
           An IoT platform for monitoring agricultural hydration systems in real time, built at Santa Clara University's EPIC Lab.
@@ -704,7 +706,7 @@ html.skin main section > .wrap > h2{margin-bottom:.8rem}
         <div class="timeline-dot"></div>
         <div class="timeline-card">
           <div class="timeline-header">
-            <h3 class="timeline-title">AI Research Assistant <span class="timeline-org">· AIM Lab, Santa Clara University</span></h3>
+            <h3 class="timeline-title">AI Research Assistant <span class="timeline-org">· <a class="lab-link" href="https://oanaignat.github.io/aim/" rel="noopener" target="_blank">AIM Lab</a>, Santa Clara University</span></h3>
             <span class="timeline-badge">May 2026 – Present</span>
           </div>
           <p class="timeline-desc">
@@ -721,7 +723,7 @@ html.skin main section > .wrap > h2{margin-bottom:.8rem}
         <div class="timeline-dot"></div>
         <div class="timeline-card">
           <div class="timeline-header">
-            <h3 class="timeline-title">Software Engineering Research Assistant <span class="timeline-org">· EPIC Lab, Santa Clara University</span></h3>
+            <h3 class="timeline-title">Software Engineering Research Assistant <span class="timeline-org">· <a class="lab-link" href="https://www.scu.edu/engineering/faculty/shaghaghi-navid/epic-lab/" rel="noopener" target="_blank">EPIC Lab</a>, Santa Clara University</span></h3>
             <span class="timeline-badge">2025 – Present</span>
           </div>
           <p class="timeline-desc">
@@ -778,7 +780,7 @@ html.skin main section > .wrap > h2{margin-bottom:.8rem}
             <span class="timeline-badge">Jan 2025 – Dec 2026 (exp.)</span>
           </div>
           <p class="timeline-desc">
-            GPA: <strong>3.87</strong> · Focus on AI and LLM systems, mobile software engineering and IoT. Research with AIM Lab and EPIC Lab.
+            GPA: <strong>3.87</strong> · Focus on AI and LLM systems, mobile software engineering and IoT. Research with <a class="lab-link" href="https://oanaignat.github.io/aim/" rel="noopener" target="_blank">AIM Lab</a> and <a class="lab-link" href="https://www.scu.edu/engineering/faculty/shaghaghi-navid/epic-lab/" rel="noopener" target="_blank">EPIC Lab</a>.
           </p>
         </div>
       </div>
@@ -788,10 +790,10 @@ html.skin main section > .wrap > h2{margin-bottom:.8rem}
         <div class="timeline-card">
           <div class="timeline-header">
             <h3 class="timeline-title">B.S. Computer &amp; Communications Engineering <span class="timeline-org">· Alexandria University</span></h3>
-            <span class="timeline-badge">2019</span>
+            <span class="timeline-badge">2014 – 2019</span>
           </div>
           <p class="timeline-desc">
-            Graduation thesis: text-to-speech and voice imitation with deep learning and Tacotron 2.
+            <a class="lab-link" href="#rtab-tts">Graduation thesis</a>: text-to-speech and voice imitation with deep learning and Tacotron 2.
           </p>
         </div>
       </div>
@@ -808,7 +810,7 @@ html.skin main section > .wrap > h2{margin-bottom:.8rem}
           <h3>AI &amp; Machine Learning</h3>
         </div>
         <div class="skill-tags">
-          <span>LLMs &amp; RAG</span><span>Deep Learning</span><span>NLP</span><span>Computer Vision</span><span>LoRA</span><span>DPO</span><span>GRPO</span><span>AI Agent Security</span><span>Topic Modeling (BERTopic)</span><span>LLM-as-Judge</span><span>pass@k</span><span>Human Annotation Studies</span><span>Inter-Rater Agreement</span><span>Significance Testing</span>
+          <span>Generative AI</span><span>LLMs &amp; RAG</span><span>AI Agents</span><span>LLM Evaluation</span><span>LLM-as-Judge</span><span>Deep Learning</span><span>NLP</span><span>Computer Vision</span><span>Pose Estimation</span><span>On-Device ML (Core ML, LiteRT)</span><span>LoRA</span><span>DPO</span><span>GRPO</span><span>AI Agent Security</span><span>Topic Modeling (BERTopic)</span><span>pass@k</span><span>Human Annotation Studies</span><span>Inter-Rater Agreement</span><span>Significance Testing</span>
         </div>
       </div>
 
@@ -818,7 +820,7 @@ html.skin main section > .wrap > h2{margin-bottom:.8rem}
           <h3>Languages</h3>
         </div>
         <div class="skill-tags">
-          <span>Java</span><span>Python</span><span>Dart</span><span>Scala</span><span>C / C++</span><span>JavaScript</span><span>TypeScript</span><span>SQL</span>
+          <span>Python</span><span>TypeScript</span><span>JavaScript</span><span>Java</span><span>Kotlin</span><span>Swift</span><span>Rust</span><span>Dart</span><span>Scala</span><span>C / C++</span><span>SQL</span>
         </div>
       </div>
 
@@ -828,7 +830,7 @@ html.skin main section > .wrap > h2{margin-bottom:.8rem}
           <h3>Frameworks &amp; Libraries</h3>
         </div>
         <div class="skill-tags">
-          <span>Flutter</span><span>React Native</span><span>React</span><span>Spring Boot</span><span>Node.js / Express</span><span>REST API integration</span><span>OAuth2 / OIDC</span><span>PyTorch</span><span>scikit-learn</span><span>Hugging Face Transformers</span><span>vLLM</span>
+          <span>React Native</span><span>React</span><span>Flutter</span><span>iOS (SwiftUI)</span><span>Android (Jetpack Compose)</span><span>Node.js / Express</span><span>Fastify</span><span>Django</span><span>Spring Boot</span><span>REST APIs</span><span>OpenAPI</span><span>WebSockets</span><span>OAuth2 / OIDC</span><span>PyTorch</span><span>scikit-learn</span><span>Hugging Face Transformers</span><span>vLLM</span>
         </div>
       </div>
 
@@ -838,7 +840,7 @@ html.skin main section > .wrap > h2{margin-bottom:.8rem}
           <h3>Data, Cloud &amp; Tools</h3>
         </div>
         <div class="skill-tags">
-          <span>Firebase</span><span>Supabase</span><span>PostgreSQL</span><span>MongoDB</span><span>AWS</span><span>Modal</span><span>Slurm</span><span>Docker</span><span>CI/CD</span><span>Git</span><span>Claude Code</span><span>Figma</span>
+          <span>PostgreSQL</span><span>Redis</span><span>MongoDB</span><span>Firebase</span><span>Supabase</span><span>AWS</span><span>Google Cloud (Cloud Run, Cloud SQL)</span><span>Terraform</span><span>Docker</span><span>CI/CD (GitHub Actions)</span><span>Unit &amp; Integration Testing</span><span>pytest</span><span>Vitest</span><span>Modal</span><span>Slurm</span><span>Git</span><span>Claude Code</span><span>Figma</span>
         </div>
       </div>
 
